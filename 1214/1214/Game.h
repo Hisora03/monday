@@ -1,0 +1,18 @@
+#pragma once
+#include"Deck.h"
+#include"Delaer.h"
+#include "Player.h"
+class Game_Card
+{
+private:
+	Deck deck;
+	Delaer dealer;
+	Player player;
+
+	void InitializeGame();
+	void PlayerTurn();
+	void DealerTurn();
+	void Juge();
+public:
+	void StartGame();
+};
