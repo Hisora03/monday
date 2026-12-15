@@ -1,13 +1,19 @@
+#include "ChipManager.h"
+#include"Config.h"
 #include<iostream>
-#include<cstdlib>
-#include<ctime>
-
-int main()
+int main(void)
 {
-	srand(unsigned int(time(NULL)));
+	ChipManager chipManager(Config_Card::INITIAL_CHIPS);
 
-	int number = rand() % 52;
+	if (chipManager.PlaceBet(5))
+	{
+		chipManager.Settle(ChipResult::BlackJack);
+	}
+	std::cout << "所持チップ:" << chipManager.GetChips() << std::endl;
 
-	std::cout << number << std::endl;
+	if (chipManager.IsGameOver())
+	{
+		std::cout << "ゲーム終了" << std::endl;
+	}
 	return 0;
 }
